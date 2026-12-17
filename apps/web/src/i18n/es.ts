@@ -1,0 +1,16 @@
+export const es = {
+  skip: 'Ir al contenido',
+  brand: 'LEAXORA',
+  academy: 'Academia de ingeniería de software',
+  status: 'En preparación · Fase 0',
+  title: 'Aprender a comprender. Construir con criterio.',
+  introduction: 'Estamos preparando una ruta en español para aprender a leer, razonar, escribir y probar software, paso a paso.',
+  availableTitle: 'Estado de esta versión',
+  available: 'La base de la aplicación ya puede abrirse localmente. Las lecciones y las evaluaciones todavía no están disponibles.',
+  nextTitle: 'El próximo paso',
+  next: 'Preparar la navegación y el contenido de la primera lección de Syntax: leer una instrucción en Python y JavaScript.',
+  details: 'Qué incluye esta base',
+  foundation: 'Aplicación local, interfaz en español y configuración de comprobaciones técnicas.',
+  limits: 'Sin cuentas, guardado de progreso, ejecución de código ni conexión a inteligencia artificial.',
+  footer: 'Proyecto en desarrollo. Esta pantalla no acredita aprendizaje ni muestra resultados de estudiantes.',
+} as const;
