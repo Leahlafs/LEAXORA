@@ -4,7 +4,7 @@
 La vista previa existente es HTML/CSS/JavaScript estático. Para evolucionar a un producto sostenible se propone una arquitectura modular, con un núcleo de aprendizaje independiente de la UI y de servicios externos. **No migrar todo de una vez**: mantener la funcionalidad mientras se construyen módulos verticales con pruebas.
 
 ## Stack sugerido
-La base local de F0-01/F0-02 ya adopta React + TypeScript + Vite; ver [ADR-001](adr/001-base-local.md). Las demás capas de esta tabla siguen siendo propuestas para fases posteriores.
+La base local adopta React + TypeScript + Vite; ver [ADR-001](adr/001-base-local.md). El MVP incorpora contenido validado, dominio y simulaciones en paquetes separados según [ADR-004](adr/004-contenido-y-evaluacion-local.md). API, base de datos central, runner general e integraciones siguen siendo propuestas para fases posteriores.
 
 | Capa | Propuesta | Motivo |
 |---|---|---|

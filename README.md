@@ -1,11 +1,11 @@
 # LEAXORA
 
 **Software Engineering Academy** · Plataforma de aprendizaje práctico de ingeniería de software  
-**Autora / cuenta de GitHub:** `leahlafs` · **Idioma inicial:** español · **Estado:** base local F0-01/F0-02, v0.1.0
+**Autora / cuenta de GitHub:** `leahlafs` · **Idioma inicial:** español · **Estado:** MVP educativo local
 
 LEAXORA enseña a comprender, razonar, escribir, probar y mejorar software. Combina teoría extensa, ejemplos manipulables, práctica, evaluación basada en evidencias, visualización de procesos y una ruta de aprendizaje adaptativa. Su interés no es que el estudiante memorice sintaxis, sino que transfiera conocimientos a problemas reales y pueda demostrar su autonomía.
 
-La vista previa de referencia es [LEAXORA](https://leaxora-academy-preview.hyplast-9127.chatgpt.site). Esta aplicación local es un inicio nuevo: **no contiene el código ni las credenciales de la vista previa**. Por ahora muestra el estado de preparación; no ofrece cursos, evaluación, progreso, cuentas ni IA.
+La vista previa de referencia es [LEAXORA](https://leaxora-academy-preview.hyplast-9127.chatgpt.site). Esta aplicación es un inicio nuevo: **no contiene el código ni las credenciales de la vista previa**. Incluye un curso local de nueve lecciones, práctica, evaluaciones, progreso y respaldo. No requiere cuentas ni servicios externos. Consulta el [alcance y las limitaciones del MVP](docs/12-MVP-LOCAL.md).
 
 ## Empezar en tu computadora
 
@@ -24,7 +24,11 @@ npm.cmd run check
 
 Ejecuta lint, typecheck, pruebas y build. También están disponibles `npm.cmd test`, `npm.cmd run test:watch` y `npm.cmd run preview` (después del build, en http://127.0.0.1:4180). `dist/` contiene la compilación generada y no se versiona.
 
-El siguiente entregable es F0-03, después de revisar [ADR-001](docs/adr/001-base-local.md). F0-04 y F0-05 siguen pendientes; las pruebas actuales verifican la base y el idioma, no un motor educativo.
+Inicio muestra AXON por reglas; Syntax ofrece ocho unidades y ciclos en Python/JavaScript; Forge comprueba fórmulas con ocho casos; Mi progreso muestra aprobaciones, XP e intentos. Las rutas conservan la vista al recargar. CHROMA ofrece tres temas, paleta personalizada validada, concentración y reducción de movimiento. PIXEL ofrece microretos opcionales predefinidos.
+
+El progreso se guarda en este navegador. Una aprobación exige 3/3 y se conserva al repetir; cada lección concede XP una vez, aunque se apruebe en ambos lenguajes. Python y JavaScript tienen avance independiente. Las notas requieren pulsar «Guardar nota». Descarga respaldos desde Mi progreso antes de borrar datos del navegador; la restauración muestra una vista previa y exige confirmación.
+
+Pruebas de navegador: `npm.cmd run test:e2e`. Requieren Google Chrome instalado; usan un perfil aislado y el puerto 5181 libre. Compilan y comprueban el curso, reintentos, respaldo, navegación, temas y reflujo. `npm.cmd run test:dev` comprueba además el servidor de desarrollo en 5180, incluido el CSS. Capturas y trazas quedan en `test-results/` y `test-results-dev/`, excluidos de Git. No constituyen una auditoría de accesibilidad ni validación pedagógica independiente.
 
 > Si ya tienes una carpeta con código de LEAXORA, haz primero un respaldo o una rama. No sustituyas tus archivos existentes a ciegas. Los documentos son aplicables tanto a un inicio nuevo como a una migración de la vista previa.
 
@@ -44,16 +48,17 @@ El siguiente entregable es F0-03, después de revisar [ADR-001](docs/adr/001-bas
 | [09-CALIDAD-SEGURIDAD.md](docs/09-CALIDAD-SEGURIDAD.md) | Estrategia de pruebas, protección, evaluación y publicación. |
 | [10-ROADMAP.md](docs/10-ROADMAP.md) | Fases, entregables, tareas iniciales y puertas de salida. |
 | [11-ESTADO-PREVIA.md](docs/11-ESTADO-PREVIA.md) | Inventario comprobado de lo implementado y lo pendiente. |
+| [12-MVP-LOCAL.md](docs/12-MVP-LOCAL.md) | Alcance local implementado, recorrido de prueba y limitaciones. |
 
 ## Continuación con Codex
 
-> Lee README.md, AGENTS.md, docs/ y ADR-001. Revisa lo implementado en F0-01/F0-02 y continúa con el siguiente entregable autorizado de docs/10-ROADMAP.md. Mantén el alcance incremental, las limitaciones visibles y ejecuta las comprobaciones disponibles.
+> Lee README.md, AGENTS.md, docs/ y los ADR. Revisa el MVP local y continúa con el siguiente entregable autorizado de docs/10-ROADMAP.md. Conserva el progreso existente, mantén las limitaciones visibles y ejecuta las comprobaciones disponibles.
 
-## Alcance previsto del MVP (Fase 1, todavía no implementado)
+## Alcance del MVP local
 
 - Curso guiado de Syntax con Python y JavaScript; ocho lecciones y una lección adicional de ciclos.
 - Motor de progreso, comprobaciones, práctica y evaluaciones sin falsos indicadores.
 - Diseño adaptable, configurable y accesible; compañero PIXEL.
 - Persistencia local durante el primer corte; identidad y base de datos en una fase posterior.
 
-**Base elegida:** React + TypeScript + Vite, documentada en [ADR-001](docs/adr/001-base-local.md). API y PostgreSQL siguen siendo propuestas para fases posteriores. El dominio de aprendizaje se añadirá separado de componentes y persistencia cuando se implemente su primer flujo. Consulta [CHANGELOG.md](CHANGELOG.md) para los cambios locales.
+**Base elegida:** React + TypeScript + Vite, documentada en [ADR-001](docs/adr/001-base-local.md). `packages/content` valida contenido con Zod; `packages/domain` contiene reglas puras y `packages/simulations` calcula modelos acotados. La interfaz y el almacenamiento viven en `apps/web`. API y PostgreSQL siguen siendo propuestas para fases posteriores. Consulta [CHANGELOG.md](CHANGELOG.md) para cambios y resultados de pruebas.

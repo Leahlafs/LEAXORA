@@ -2,6 +2,8 @@
 
 Fecha: 2026-12-17. Estado: adoptada para F0-01/F0-02; revisar antes de F0-03.
 
+Nota histórica: el alcance descrito abajo corresponde al primer corte. La evolución actual se documenta en ADR-004, ADR-006, ADR-007 y `docs/12-MVP-LOCAL.md`.
+
 ## Contexto e inventario
 
 La carpeta inicial contenía README, AGENTS y once documentos en docs/. No había código, package.json, scripts, lockfile ni historial Git. El inventario del documento 11 corresponde a otro proyecto y no se verificó contra su fuente. No se migran datos ni archivos de hosting.

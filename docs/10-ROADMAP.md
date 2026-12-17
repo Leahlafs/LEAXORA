@@ -7,22 +7,24 @@ Este plan separa entregables y dependencias; no es un cronograma contractual. Re
 
 - [x] F0-01 Revisar documentos, inventariar código existente y decidir stack ([ADR-001](adr/001-base-local.md)).
 - [x] F0-02 Crear estructura mínima de aplicación, configuración TypeScript, scripts de desarrollo, build y test, .gitignore y lockfile.
-- [ ] F0-03 Crear tokens CHROMA y layout responsive con sidebar, Inicio, Syntax y Mi progreso; estados vacío y carga.
-- [ ] F0-04 Preparar esquema de contenido y fixtures originales de la unidad 1.
-- [ ] F0-05 Crear una prueba inicial de dominio y una prueba básica de navegación.
+- [x] F0-03 Crear tokens CHROMA y layout responsive con sidebar, Inicio, Syntax y Mi progreso; estados vacío, carga y error. Ver [ADR-006](adr/006-navegacion-chroma.md).
+- [x] F0-04 Preparar esquema de contenido y fixtures originales de la unidad 1.
+- [x] F0-05 Crear una prueba inicial de dominio educativo y una prueba básica de navegación.
 
 **Salida:** la app arranca localmente con instrucciones verificadas en README, compila y corre pruebas, sin cuentas o claves. Un flujo pequeño es preferible a 34 pantallas no funcionales. **Primera tarea para Codex:** F0-01 y F0-02; luego confirmar arquitectura y pasar a F0-03.
 
 ## Fase 1 — MVP educativo verificable
 Implementar una lección completa de principio a fin antes de escalar.
 
-- [ ] F1-01 Contenido didáctico versionado y tarjetas de teoría + ejemplo, unidad 1 en Python/JS.
-- [ ] F1-02 Anatomía, ejecución visual, práctica y evaluación; casos de error y pistas.
-- [ ] F1-03 Definir acreditación y transferencia entre idiomas; máquina de estados con desbloqueo, evaluación, reanudación, repetición y XP único.
-- [ ] F1-04 Persistencia local validada, respaldo y recuperación de errores.
-- [ ] F1-05 DNA y AXON por reglas reales; progreso, experiencia y próximas actividades.
-- [ ] F1-06 Ampliar a 8 unidades de Syntax + lección adicional de ciclos (36 modelos).
-- [ ] F1-07 CHROMA, accesibilidad, PIXEL opcional y pruebas visuales. Forge limitado con casos. RF-19 P0: escenarios visuales de Debug/Sandbox y diagnóstico de errores, sin ejecución general.
+- [x] F1-01 Contenido didáctico versionado y tarjetas de teoría + ejemplo, unidad 1 en Python/JS.
+- [x] F1-02 Anatomía léxica, ejecución visual acotada, práctica y evaluación; casos de error y pistas.
+- [x] F1-03 Definir acreditación y transferencia entre idiomas; máquina de estados con desbloqueo, evaluación, reanudación, repetición y XP único. Ver ADR-004.
+- [x] F1-04 Persistencia local validada, respaldo y recuperación de errores. Ver ADR-007.
+- [x] F1-05 DNA y AXON por reglas reales; progreso, experiencia y próximas actividades.
+- [x] F1-06 Ampliar a 8 unidades de Syntax + lección adicional de ciclos (36 escenarios interactivos, cuatro variantes por familia).
+- [x] F1-07 CHROMA, controles de accesibilidad, PIXEL opcional y pruebas visuales. Forge limitado con casos. RF-19 P0 integrado en lecciones y Forge: escenarios visuales y diagnóstico de errores, sin ejecución general. Auditoría accesible independiente pendiente.
+
+**Alcance de cierre:** [MVP local](12-MVP-LOCAL.md). La aceptación de este corte no declara implementadas las áreas profesionales ni servicios de fases 2–5. Los laboratorios se reinician al salir; se reanudan etapas, respuestas e intentos. PIXEL no ofrece recompensas adicionales ni estadísticas de vínculo/energía.
 
 **Salida:** un estudiante puede completar las nueve lecciones, fallar y reintentar, repasar, cerrar y volver sin perder avance. Indicadores correctos. Todos los escenarios P0 pertinentes probados.
 

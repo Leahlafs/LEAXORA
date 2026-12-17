@@ -1,0 +1,26 @@
+import type { Stage } from '../../../../packages/content/schema';
+export const stageLabels: Record<Stage, string> = { theory: 'Teoría', anatomy: 'Anatomía', execution: 'Ejecución', practice: 'Práctica', assessment: 'Evaluación' };
+export const learningMessages = {
+  course: 'Curso Syntax', language: 'Lenguaje de estudio', python: 'Python', javascript: 'JavaScript',
+  available: 'Disponible', inProgress: 'En curso', approved: 'Aprobada', locked: 'Prerrequisito pendiente',
+  open: 'Abrir lección', theoryOnly: 'Leer teoría', next: 'Siguiente etapa', review: 'Repasar',
+  check: 'Comprobar respuesta', hint: 'Ver pista', correct: 'Respuesta correcta.', incorrect: 'Todavía no es correcta. Revisa la explicación y prueba otra opción.',
+  simulation: 'Simulación didáctica · modelo acotado', predict: 'Tu predicción de la salida', observe: 'Comparar y observar',
+  predictionCorrect: 'Tu predicción coincide con la salida.', predictionIncorrect: 'La salida es distinta. Sigue la traza y compara tu razonamiento.',
+  reset: 'Reiniciar observación', step: 'Avanzar un paso', output: 'Salida', state: 'Estado',
+  anatomy: 'Reconoce las piezas', execution: 'Predice y sigue el estado', practice: 'Practica y transfiere',
+  exam: 'Evaluación de la lección', startAttempt: 'Iniciar evaluación', submit: 'Enviar evaluación', retry: 'Crear otro intento',
+  examPolicy: 'Necesitas 3 respuestas correctas de 3. Puedes reintentar sin perder una aprobación anterior. Las explicaciones aparecen después de enviar.',
+  localEvidence: 'Resultados locales de práctica; no constituyen certificación ni acreditación profesional. Las respuestas se validan en este navegador, no en un servidor.',
+  noHintExam: 'Las pistas se desactivan durante la evaluación.', notes: 'Mis notas de esta lección', notesHelp: 'Solo en este navegador. Máximo 5000 caracteres. No incluyas información privada de otras personas.',
+  saveNote: 'Guardar nota', saved: 'Progreso guardado localmente', unsaved: 'Hay cambios sin guardar', export: 'Descargar respaldo',
+  exportOriginal: 'Descargar datos originales', backCourse: 'Volver al curso', restart: 'Puedes repasar sin perder lo aprobado.',
+  prerequisite: 'Primero aprueba la lección anterior en este lenguaje. Puedes leer esta teoría mientras tanto.',
+  completeStage: 'Resuelve las comprobaciones de esta etapa para habilitar la siguiente.',
+  history: 'Historial de intentos', noHistory: 'Todavía no has enviado una evaluación.',
+  noProgress: 'Tu recorrido empieza aquí', noProgressDescription: 'Elige la primera lección de Syntax. Tu avance aparecerá cuando respondas las actividades; no necesitas una cuenta.',
+  axon: 'AXON · recomendación por reglas', resume: 'Continuar aprendizaje',
+  progressPolicy: 'Una lección cuenta una vez en el total y concede XP solo por su primera aprobación. El avance en Python y JavaScript se conserva por separado; aprobar uno no acredita el otro.',
+  syntaxApproved: 'Unidades Syntax aprobadas', totalApproved: 'Lecciones aprobadas, incluido ciclos', xp: 'XP por primeras aprobaciones', attempts: 'Evaluaciones enviadas',
+  noNotes: 'Sin notas guardadas.',
+};

@@ -59,7 +59,7 @@ Al cambiar los controles, cambian literales/código y salida. Pregunta antes de 
 - `assessmentId`, versión de rúbrica, transferencia y sugerencia de repaso.
 - Autoría/revisión, fuentes y licencia si aplica; estado borrador/revisado/publicado.
 
-La vista previa tiene 36 modelos interactivos (4 por cada una de 9 lecciones). Estos son simulaciones preparadas, no un intérprete de código general.
+La vista previa de referencia tenía 36 modelos interactivos. El MVP local nuevo incluye 36 escenarios originales (cuatro variantes por cada una de nueve familias de simulación), con ejemplos Python/JavaScript. Son simulaciones preparadas, no un intérprete de código general. Ver [ADR-004](adr/004-contenido-y-evaluacion-local.md) para alcance y política de evaluación.
 
 ## Evaluaciones y reconocimiento
 | Tipo | Cuándo | Uso |

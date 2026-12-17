@@ -1,6 +1,24 @@
 # Registro de cambios
 
-## Sin publicar
+## 0.2.0 · 2026-12-17
+
+### MVP local educativo
+
+- Curso original versionado: ocho unidades Syntax y ciclos, 36 secciones con laboratorios acotados, vocabulario, práctica, transferencia y evaluaciones en Python/JavaScript.
+- Dominio puro con prerrequisitos por lenguaje, etapas, respuestas reanudables, intentos independientes, aprobación conservada y XP derivado sin duplicados. AXON por reglas y DNA con evidencias reales del navegador.
+- Persistencia validada y detección de conflictos entre pestañas; errores de guardado visibles. Notas, exportación y restauración explícita con copias anteriores, sin tocar datos del prototipo.
+- Forge numérico sin eval ni ejecución general; ocho casos, tolerancia y rechazo de sintaxis ajena a su gramática.
+- PIXEL opcional con microretos sin XP; sin pistas durante la evaluación. CHROMA personalizado con validación de contraste, concentración y reducción de movimiento.
+- ADR-004/007 y alcance local documentado en `docs/12-MVP-LOCAL.md`. Fases con identidad, IA y servicios externos permanecen fuera de este MVP.
+- Verificación final: lint, typecheck y build aprobados; 70 pruebas unitarias/integración en 12 archivos; 11 pruebas E2E en Chrome y 1 prueba del servidor de desarrollo aprobadas. El curso completo de nueve lecciones se completó por la interfaz con fixtures aisladas. Revisión visual de lecciones en escritorio y móvil y 19 Markdown sin enlaces locales rotos. Sin ejecución de intérprete Python ni auditoría pedagógica independiente.
+- Se corrigió la semántica del encabezado de resultados de Forge detectada por E2E. Los artefactos de pruebas de desarrollo se separaron para evitar colisiones con los de preview.
+
+- Corrección del servidor de desarrollo: importar `themes.css` desde la entrada TypeScript antes de `styles.css`, evitando la resolución incorrecta del `@import` de CSS que producía HTTP 500 en el puerto 5180. El build previo no había detectado este fallo de desarrollo.
+
+- F0-03: navegación con rutas persistentes en URL, Inicio, temario previsto de Syntax y Mi progreso sin evidencias ficticias; carga real de vistas, recuperación de error y página desconocida.
+- CHROMA con Midnight Rose, Ocean Blue y Sakura; tokens compartidos, foco visible y layout adaptable. Tema validado y guardado localmente con avisos de error y conservación de datos ajenos.
+- Pruebas de preferencias, rutas, estados y contraste; pruebas de navegador con Playwright y Chrome aislado. Ver ADR-006.
+- Verificación F0-03: `npm.cmd run check` aprobado (lint, tipos, 31 pruebas en 6 archivos y build). `npx.cmd playwright test`: 6 casos aprobados, incluidas las tres paletas en 360/768/1280/1920 px, texto al 200%, teclado, recarga e historial. Capturas de escritorio y móvil revisadas. La primera ejecución restringida completó los casos pero no cerró su servidor; se interrumpió y la repetición con permisos normales de Windows terminó correctamente. Sin auditoría WCAG ni pruebas de aprendizaje.
 
 - Puerto local fijo 5180 para LEAXORA y 4180 para preview, con error si están ocupados, para evitar confusión con Alfex en 5173. README actualizado.
 

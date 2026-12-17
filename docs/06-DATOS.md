@@ -3,6 +3,8 @@
 ## Principios
 Separar catálogo versionado, estado del alumno, evidencias verificables y preferencias. El progreso no se guarda como porcentaje independiente manipulable: se deriva de aprobaciones y evidencias. Las estimaciones se etiquetan con método, versión, cobertura y fecha.
 
+El MVP local implementado utiliza instantáneas versionadas según [ADR-007](adr/007-progreso-local-y-respaldo.md). La tabla siguiente sigue siendo una propuesta para persistencia central; no implica que exista una base de datos.
+
 ## Entidades (modelo lógico propuesto)
 | Entidad | Campos principales | Restricciones |
 |---|---|---|
@@ -18,7 +20,7 @@ Separar catálogo versionado, estado del alumno, evidencias verificables y prefe
 | attempts | id, userId, assessmentId, status, startedAt, submittedAt, score | Estados inProgress/submitted/graded; calificar una vez. |
 | answers | attemptId, questionId, response, checkedAt, correct, hintsUsed | Una respuesta final por pregunta en intento; borradores según reglas. |
 | lesson_progress | userId, lessonId, language, lastStage, maxUnlockedStage, updatedAt, revision | Único por usuario/lección/idioma; lastStage ≤ maxUnlockedStage. |
-| approvals | userId, lessonId, attemptId, approvedAt | Una aprobación por lección/usuario; conserva primera evidencia. |
+| approvals | userId, lessonId, language, attemptId, approvedAt | Una aprobación por lección/usuario/lenguaje; conserva primera evidencia. XP único por lección/usuario. |
 | evidence_events | id, userId, conceptId?, lessonVersionId?, kind, payload, happenedAt, idempotencyKey | Clave única por usuario. Mantener origen/versión. |
 | xp_ledger | id, userId, reasonKey, amount, awardedAt | UNIQUE(userId, reasonKey). XP se suma del libro. |
 | submissions | id, userId, taskVersionId, language, source, status, limits, createdAt | Código privado; cuotas y tamaños. |
@@ -37,6 +39,7 @@ La implementación puede normalizar contenido en tablas adicionales. Usar tipos,
 - Aprobación: transacción que verifica intento, versión, umbral y elegibilidad; inserta aprobación y XP con claves únicas.
 - Progreso Syntax = 100 × lecciones aprobadas de Syntax / total publicado de la ruta. Progreso total del MVP = aprobadas de las 9 lecciones / 9 × 100. Mostrar ambos denominadores.
 - XP del prototipo: 40 por primera aprobación de una unidad Syntax y 100 por ciclos. Otras recompensas se diseñan y versionan por separado.
+- Política del MVP local: esos mismos valores, contando una lección una vez para XP y totales; aprobación y prerrequisitos independientes por lenguaje. Aprobar Python no acredita JavaScript. El desglose se muestra en DNA; ver ADR-004.
 - No acreditar ejercicios no realizados al cargar datos de prueba. Las aprobaciones reales del prototipo se conservan si se migran con autorización y validación.
 
 ## Persistencia actual y migración

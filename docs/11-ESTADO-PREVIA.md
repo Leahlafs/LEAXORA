@@ -1,5 +1,7 @@
 # 11 · Estado de la vista previa y brecha hacia producción
 
+Este documento conserva el inventario histórico del prototipo externo. El código local creado después se describe en [12-MVP-LOCAL.md](12-MVP-LOCAL.md); los resultados de pruebas actuales están en CHANGELOG.md.
+
 **Referencia:** [LEAXORA](https://leaxora-academy-preview.hyplast-9127.chatgpt.site).  
 **Corte del inventario:** 16 de diciembre de 2026 · versión de código de referencia `e51a5b3` (última revisión disponible al elaborar esta documentación). La vista previa es un sitio estático privado, no una plataforma multiusuario.
 
