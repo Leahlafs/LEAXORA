@@ -2,6 +2,8 @@
 
 Este plan separa entregables y dependencias; no es un cronograma contractual. Revisar dificultad, recursos, disponibilidad y alcance antes de comprometer fechas.
 
+**Ampliación local 0.3:** por solicitud del propietario, las áreas faltantes tienen un primer taller o herramienta local. Ver [matriz de alcance y aceptación](13-TALLERES-LOCALES.md) y [ADR-008](adr/008-talleres-locales.md). Esta entrega transversal no completa los requisitos de servicios, ejecución general o colaboración de las fases siguientes; sus casillas permanecen pendientes.
+
 ## Fase 0 — Base reproducible
 **Objetivo:** iniciar el repositorio desde la carpeta de documentos, sin depender de servicios externos.
 

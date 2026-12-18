@@ -10,5 +10,12 @@ test('desarrollo real: CSS, módulos, curso y tema sin overlay de Vite', async (
   await expect(page.getByRole('heading', { name: 'Leer una instrucción', exact: true })).toBeVisible();
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--primary').trim())).toBe('#a71561');
   await expect(page.locator('vite-error-overlay')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Módulos', exact: true }).click();
+  await expect(page.locator('.module-card')).toHaveCount(20);
+  await page.getByRole('link', { name: 'Abrir Academy', exact: true }).click();
+  await page.getByLabel('Condición A', { exact: true }).selectOption('true');
+  await page.getByLabel('Mi predicción', { exact: true }).fill('false');
+  await page.getByRole('button', { name: 'Comprobar predicción' }).click();
+  await expect(page.getByText('La predicción coincide.', { exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });

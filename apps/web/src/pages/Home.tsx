@@ -10,6 +10,7 @@ export default function Home() {
   const recommendation = recommend(state, catalog, language);
   const totals = metrics(state, catalog);
   return <>
+    <section className="recommendation"><p className="eyebrow">EXPLORA LEAXORA</p><h2>Tu siguiente proyecto empieza aquí</h2><p>Encuentra talleres de lógica, algoritmos, depuración, proyectos y preparación profesional. Cada área ofrece una actividad local y explica sus límites.</p><a className="button secondary" href="#/modulos">Explorar todos los módulos</a></section>
     <section className="hero"><div className="hero-copy"><p className="eyebrow">{m.heroEyebrow}</p><h2>{m.title}</h2><p className="intro">{m.introduction}</p><a className="button" href="#/syntax">{m.exploreSyntax}<span aria-hidden="true"> ↗</span></a><p className="caption">{m.courseNotice}</p></div>
       <div className="hero-art" aria-hidden="true"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="code-mark">{'{ }'}</div><span className="art-dot dot-one" /><span className="art-dot dot-two" /></div>
     </section>

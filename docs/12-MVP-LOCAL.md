@@ -2,6 +2,8 @@
 
 Alcance acordado: curso, práctica, evaluaciones y progreso guardado, sin infraestructura externa. El inventario del documento 11 sigue siendo histórico y no describe el código actual.
 
+Este documento describe el núcleo 0.2. La ampliación 0.3 añade las áreas faltantes como [talleres locales](13-TALLERES-LOCALES.md), incluido Assess independiente; sus límites y persistencia se detallan allí.
+
 ## Funciones verificables
 
 | Requisitos | Implementación local |
@@ -34,7 +36,7 @@ Alcance acordado: curso, práctica, evaluaciones y progreso guardado, sin infrae
 - No hay cuentas, base de datos central, IA remota, noticias ni vacantes conectadas.
 - No se ejecuta código arbitrario del alumno; Forge y los laboratorios son modelos controlados.
 - El curso es introductorio; no demuestra empleabilidad ni dominio profesional.
-- No hay evaluación diagnóstica Assess independiente, colaboración, catálogo de 200 ejercicios ni 34 temas implementados.
+- Assess ofrece ahora un diagnóstico local de cuatro preguntas. No hay colaboración conectada, catálogo de 200 ejercicios ni 34 temas implementados.
 - Los microretos de PIXEL no conceden XP. Sus controles no simulan emociones ni datos de salud.
 - La reanudación conserva etapas, respuestas, intentos y notas guardadas. Los valores temporales de los laboratorios y sus predicciones se reinician al abandonar la vista.
 - Chrome se usa para las pruebas automáticas; otros motores, lectores de pantalla y revisión pedagógica independiente requieren evaluación adicional.

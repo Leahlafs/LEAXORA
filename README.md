@@ -26,6 +26,10 @@ Ejecuta lint, typecheck, pruebas y build. También están disponibles `npm.cmd t
 
 Inicio muestra AXON por reglas; Syntax ofrece ocho unidades y ciclos en Python/JavaScript; Forge comprueba fórmulas con ocho casos; Mi progreso muestra aprobaciones, XP e intentos. Las rutas conservan la vista al recargar. CHROMA ofrece tres temas, paleta personalizada validada, concentración y reducción de movimiento. PIXEL ofrece microretos opcionales predefinidos.
 
+**Módulos** abre 20 talleres y herramientas adicionales: Academy, Logic, Algorithms, Atlas, Workbench, Blueprint, Sandbox, Debug, Enterprise, Arena, Assess, Nexus, Radar, Pulse, Careers, Mi aprendizaje, Mi compañero, Configuración, AURA y Autoría. Incluyen actividades locales, cuadernos guardados y exportación. Consulta la [matriz de funciones y límites](docs/13-TALLERES-LOCALES.md). Esta ampliación no implementa servicios conectados ni completa todo el catálogo curricular.
+
+Los talleres guardan automáticamente en una clave independiente; exporta y restaura su respaldo desde «Respaldo y recuperación de talleres». Las notas del curso conservan su botón de guardado. No se migran ni borran los avances anteriores.
+
 El progreso se guarda en este navegador. Una aprobación exige 3/3 y se conserva al repetir; cada lección concede XP una vez, aunque se apruebe en ambos lenguajes. Python y JavaScript tienen avance independiente. Las notas requieren pulsar «Guardar nota». Descarga respaldos desde Mi progreso antes de borrar datos del navegador; la restauración muestra una vista previa y exige confirmación.
 
 Pruebas de navegador: `npm.cmd run test:e2e`. Requieren Google Chrome instalado; usan un perfil aislado y el puerto 5181 libre. Compilan y comprueban el curso, reintentos, respaldo, navegación, temas y reflujo. `npm.cmd run test:dev` comprueba además el servidor de desarrollo en 5180, incluido el CSS. Capturas y trazas quedan en `test-results/` y `test-results-dev/`, excluidos de Git. No constituyen una auditoría de accesibilidad ni validación pedagógica independiente.

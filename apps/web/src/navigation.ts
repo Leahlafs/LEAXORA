@@ -1,11 +1,14 @@
-export type Route = 'home' | 'syntax' | 'progress' | 'lesson' | 'forge' | 'notFound';
+import { findWorkshop } from '../../../packages/content/workshops';
+export type Route = 'home' | 'syntax' | 'progress' | 'lesson' | 'forge' | 'modules' | 'module' | 'notFound';
 export function resolveRoute(hash: string): Route {
+  if (hash.startsWith('#/modulo/') && findWorkshop(hash.slice('#/modulo/'.length))) return 'module';
   if (hash.startsWith('#/leccion/')) return 'lesson';
   switch (hash) {
     case '': case '#/': case '#/inicio': return 'home';
     case '#/syntax': return 'syntax';
     case '#/progreso': return 'progress';
     case '#/forge': return 'forge';
+    case '#/modulos': return 'modules';
     default: return 'notFound';
   }
 }

@@ -1,5 +1,7 @@
 # 03 · Módulos y navegación
 
+Estado de implementación local: [talleres del corte 0.3](13-TALLERES-LOCALES.md). El mapa siguiente describe la visión completa; las herramientas locales no equivalen a todas las capacidades conectadas previstas.
+
 La vista previa organiza **34 temas** en ocho grupos curriculares. Los nombres de áreas de navegación son espacios de producto, no otras 34 aplicaciones. Los servicios transversales se documentan aparte.
 
 ## Áreas visibles

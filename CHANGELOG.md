@@ -1,5 +1,22 @@
 # Registro de cambios
 
+## 0.3.0 · 2026-12-18
+
+- Catálogo buscable de 20 talleres/herramientas que completa las áreas de navegación locales: fundamentos, algoritmos, proyectos, práctica, exploración y espacio personal. AURA y Autoría tienen rutas propias.
+- Modelos seguros de lógica booleana, inventario, cinco algoritmos, transformación numérica, Git simulado y depuración. Sandbox reúne 36 variantes existentes; Arena comprueba ocho casos aritméticos.
+- Assess añade cuatro preguntas con intentos independientes, reanudación, historial y refuerzos. AURA ofrece pistas predefinidas y respeta intentos pendientes; no se conecta IA.
+- Cuadernos y entregables exportables, fuentes consultadas y lecturas guardadas, radar personal, registro de ofertas aportadas por el usuario, autoría de catálogos en borrador. No se inventan noticias, vacantes ni aprobaciones.
+- Persistencia validada independiente del curso, control de conflictos, errores de cuota, exportación y restauración confirmada con copias anteriores. Sin migraciones ni borrado del progreso previo.
+- Formularios con etiquetas independientes de sus valores y encabezado adaptable al ampliar texto. Contenido y límites detallados en documento 13 y ADR-008; fases conectadas del roadmap siguen pendientes.
+
+### Verificación
+
+- `npm.cmd run check`: lint, typecheck, 81 pruebas en 14 archivos y build aprobados.
+- `npm.cmd run test:dev`: comprobación de curso, CSS y Academy en el servidor real 5180 aprobada.
+- `npx.cmd playwright test`: 20 pruebas aprobadas en la ejecución final, incluido el curso completo previo, reanudación de los 20 talleres, diagnóstico, restauración, concurrencia, temas y reflujo.
+- La primera ejecución de navegador detectó etiquetas de formulario ambiguas y desbordamiento del encabezado con texto ampliado. Se corrigieron y las ocho pruebas iniciales de talleres pasaron en la repetición.
+- Enlaces internos de 21 Markdown comprobados sin destinos ausentes. Capturas del catálogo en escritorio y del taller en móvil revisadas. No constituye auditoría WCAG ni revisión pedagógica independiente.
+
 ## 0.2.0 · 2026-12-17
 
 ### MVP local educativo
