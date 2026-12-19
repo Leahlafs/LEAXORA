@@ -30,6 +30,8 @@ Inicio muestra AXON por reglas; Syntax ofrece ocho unidades y ciclos en Python/J
 
 Los talleres guardan automáticamente en una clave independiente; exporta y restaura su respaldo desde «Respaldo y recuperación de talleres». Las notas del curso conservan su botón de guardado. No se migran ni borran los avances anteriores.
 
+Arena permite iniciar un reto sin límite o con cinco/diez minutos, reanudarlo y revisar sus intentos. El plazo continúa al salir de la página; al vencer se conserva la expresión sin calificar. Su historial se incluye en los respaldos de talleres. El tiempo es orientativo y local, sin ranking ni acreditación.
+
 El progreso se guarda en este navegador. Una aprobación exige 3/3 y se conserva al repetir; cada lección concede XP una vez, aunque se apruebe en ambos lenguajes. Python y JavaScript tienen avance independiente. Las notas requieren pulsar «Guardar nota». Descarga respaldos desde Mi progreso antes de borrar datos del navegador; la restauración muestra una vista previa y exige confirmación.
 
 Pruebas de navegador: `npm.cmd run test:e2e`. Requieren Google Chrome instalado; usan un perfil aislado y el puerto 5181 libre. Compilan y comprueban el curso, reintentos, respaldo, navegación, temas y reflujo. `npm.cmd run test:dev` comprueba además el servidor de desarrollo en 5180, incluido el CSS. Capturas y trazas quedan en `test-results/` y `test-results-dev/`, excluidos de Git. No constituyen una auditoría de accesibilidad ni validación pedagógica independiente.

@@ -5,7 +5,7 @@ import { diagnosticIds, findWorkshop, references, referenceDate } from '../../..
 import { validateCatalog } from '../../../../packages/content/schema';
 import { debugSum, diagnosticScore, parseNumbers, runAlgorithm, withdraw } from '../../../../packages/domain/workshops';
 import { getEntry, recommend } from '../../../../packages/domain/learning';
-import { evaluateForge } from '../../../../packages/domain/forge';
+export { ArenaActivity } from './ArenaActivity';
 import { useLearning } from '../learning/LearningProvider';
 import { Lab } from '../learning/Lab';
 import { downloadText, exportLearning } from '../learning/storage';
@@ -90,11 +90,6 @@ export function SandboxActivity() {
   const language = f.language === 'javascript' ? 'javascript' : 'python';
   const variant = Math.trunc(Math.max(0, Math.min(3, Number(f.variant) || 0)));
   return <section className="workshop-panel"><h2>Explorador de modelos</h2><Field label={<>Familia</>}><select value={lesson.id} onChange={(e) => set('lesson', e.target.value)}>{catalog.map((l) => <option key={l.id} value={l.id}>{l.title}</option>)}</select></Field><Field label={<>Variante</>}><select value={variant} onChange={(e) => set('variant', e.target.value)}>{lesson.sections.map((s, i) => <option key={s.id} value={i}>{s.title}</option>)}</select></Field><Field label={<>Lenguaje del ejemplo</>}><select value={language} onChange={(e) => set('language', e.target.value)}><option value="python">Python</option><option value="javascript">JavaScript</option></select></Field><Lab key={`${lesson.id}-${variant}-${language}`} kind={lesson.kind} variant={variant} language={language} /><p className="muted">Se conserva la selección del modelo. Los pasos y valores del laboratorio se reinician al salir; guarda tus observaciones en el cuaderno.</p></section>;
-}
-export function ArenaActivity() {
-  const { fields: f, set } = useDraft('arena');
-  const [results, setResults] = useState<ReturnType<typeof evaluateForge> | null>(null);
-  return <section className="workshop-panel"><h2>Reto: convertir un lote a kilogramos</h2><p>Variables: g (gramos por unidad) y unidades. Gramática limitada: números, paréntesis y + − * /. No se ejecuta código general.</p><Field label={<>Expresión del reto</>}><input value={f.expression ?? ''} maxLength={300} onChange={(e) => { set('expression', e.target.value); setResults(null); }} /></Field><button className="button" disabled={!f.expression?.trim()} onClick={() => setResults(evaluateForge(f.expression ?? ''))}>Evaluar ocho casos</button>{results && <><p role="status">Casos superados: {results.filter((r) => r.passed).length}/8</p><div className="table-scroll"><table><thead><tr><th>g</th><th>Unidades</th><th>Esperado</th><th>Obtenido</th><th>Resultado</th></tr></thead><tbody>{results.map((r, i) => <tr key={i}><td>{r.grams}</td><td>{r.units}</td><td>{r.expected}</td><td>{r.error ?? r.actual}</td><td>{r.passed ? 'Correcto' : 'Revisar'}</td></tr>)}</tbody></table></div><p>La expresión se guarda; los resultados se recalculan al evaluar. Registra tus conclusiones en el cuaderno.</p></>}</section>;
 }
 export function Planner() {
   const { state } = useLearning();

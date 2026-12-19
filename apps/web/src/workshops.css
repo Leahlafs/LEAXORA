@@ -11,4 +11,5 @@
 .workshop-panel .field-label { display: grid; gap: .5rem; margin-block: 1rem; }.workshop-panel pre { white-space: pre-wrap; overflow-wrap: anywhere; }.workshop-panel li { margin-block: .5rem; }
 .reference-card { padding: 1rem 0; border-top: 1px solid var(--border); }.reference-card a, .workshop a, .module-card a { overflow-wrap: anywhere; }
 .table-scroll { overflow-x: auto; }.table-scroll table { width: 100%; border-collapse: collapse; }.table-scroll th, .table-scroll td { padding: .65rem; border-bottom: 1px solid var(--border); text-align: left; }
+.arena-results table { min-width: 620px; }.arena-results th, .arena-results td { white-space: nowrap; overflow-wrap: normal; }
 @media (max-width: 600px) { .workshop-filters, .workshop-grid { grid-template-columns: 1fr; } }

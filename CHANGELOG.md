@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 0.3.1 · 2026-12-19
+
+- Arena: inicio de intentos sin límite o con cinco/diez minutos, expresión persistida, reanudación, entrega, cierre confirmado e historial de hasta 100 intentos. Resultados derivados de ocho casos v1, sin XP ni ranking.
+- El plazo continúa fuera de la vista; vencer conserva la expresión sin calificar. El dominio comprueba la frontera antes de editar o entregar y rechaza horas anteriores al último evento. Tiempo local orientativo, no supervisado.
+- Historial incluido en respaldo de talleres v2; importación compatible con v1 y v2, vista previa de cantidades y conservación de copias. El progreso anterior se lee sin migración automática. ADR-009 y documentación actualizados.
+- Verificación: `npm.cmd run check` aprobado (lint, typecheck, 86 pruebas en 15 archivos, build); `npx.cmd playwright test` con 22 pruebas aprobadas; `npm.cmd run test:dev` aprobado. Resultados de Arena revisados a 360 px sin desbordamiento del documento.
+
 ## 0.3.0 · 2026-12-18
 
 - Catálogo buscable de 20 talleres/herramientas que completa las áreas de navegación locales: fundamentos, algoritmos, proyectos, práctica, exploración y espacio personal. AURA y Autoría tienen rutas propias.

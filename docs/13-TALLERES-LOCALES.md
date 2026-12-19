@@ -19,7 +19,7 @@ Desde Inicio, abre «Explorar todos los módulos» o «Módulos» en la navegaci
 | sandbox | Selector de 9 familias × 4 variantes en Python/JS | RF-19; modelos existentes, sin intérprete |
 | debug | Reproducción/corrección de suma que omite el último elemento | RF-19; defecto predefinido |
 | enterprise | Caso ficticio de inventario, prueba de retirada y entrega documentada | RF-18 parcial; no cliente real ni despliegue |
-| arena | Reto aritmético con ocho casos y expresión persistida | RF-20 parcial; sin cronómetro, ranking ni multijugador |
+| arena | Reto aritmético con ocho casos, tiempo opcional e historial persistido (0.3.1) | RF-20 parcial; sin ranking ni multijugador |
 | assess | Diagnóstico de cuatro preguntas, intentos, reanudación y retroalimentación | RF-07/09; sin XP ni certificación |
 | nexus | Caso reproducible de revisión e informe/entrevista exportables | RF-20 parcial; sin envío ni colaboración conectada |
 | radar | Referencias filtrables, guardadas y decisión personal por tecnología | RF-21 parcial; no tendencias en vivo |
@@ -30,6 +30,8 @@ Desde Inicio, abre «Explorar todos los módulos» o «Módulos» en la navegaci
 | authoring | Plantilla original, edición JSON, validación y exportación de catálogo borrador | RF-22 parcial; no publicación, roles ni aprobación pedagógica |
 
 ## Persistencia y evidencias
+
+Desde 0.3.1, Arena permite intentos sin límite, de cinco o de diez minutos. Se reanudan al recargar; el plazo continúa fuera de la vista. Vencer conserva la expresión sin calificar y cerrar manualmente exige confirmación. Los resultados entregados quedan consultables y no se modifican al repetir. El tiempo depende del reloj del dispositivo y no está supervisado. Ver [ADR-009](adr/009-intentos-arena.md). Los respaldos nuevos usan envoltorio v2; el importador conserva compatibilidad con v1. Se muestra el número de intentos de Arena antes de restaurar.
 
 - `leaxora.workshops.v1` conserva campos, respuestas de práctica e intentos de diagnóstico. Contenido/rúbrica de este corte: versión 1. Cambios incompatibles requerirán otra versión; no se reinterpretarán evidencias históricas silenciosamente.
 - No se modifica ni migra `leaxora.learning.v1` ni `leaxora.preferences.v1`. Los respaldos del curso y los talleres son independientes.

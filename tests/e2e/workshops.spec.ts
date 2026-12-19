@@ -104,6 +104,7 @@ test('referencias, borradores y reto tienen acciones verificables', async ({ pag
   await page.getByRole('button', { name: 'Validar estructura' }).click();
   await expect(page.getByText('Formato inválido:', { exact: false })).toBeVisible();
   await page.goto('/#/modulo/arena');
+  await page.getByRole('button', { name: 'Iniciar reto de Arena', exact: true }).click();
   await page.getByLabel('Expresión del reto').fill('g * unidades / 1000');
   await page.getByRole('button', { name: 'Evaluar ocho casos' }).click();
   await expect(page.getByText('Casos superados: 8/8')).toBeVisible();

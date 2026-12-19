@@ -1,10 +1,12 @@
 import { z } from 'zod';
 import { diagnosticIds, findWorkshop } from '../content/workshops';
+import { arenaSchema, arenaTransition } from './arena';
+import type { ArenaAction } from './arena';
 
 const fieldsSchema = z.record(z.string().regex(/^[a-z0-9-]{1,50}$/), z.string().max(100000)).refine((v) => Object.keys(v).length <= 60);
 const entrySchema = z.object({ fields: fieldsSchema, selected: z.number().int().nonnegative().nullable(), checked: z.boolean() });
 const attemptSchema = z.object({ answers: z.array(z.number().int().min(0).max(2).nullable()).length(4), submitted: z.boolean() });
-export const workshopStateSchema = z.object({ version: z.literal(1), revision: z.number().int().nonnegative(), entries: z.record(z.string(), entrySchema), attempts: z.array(attemptSchema).max(100) });
+export const workshopStateSchema = z.object({ version: z.literal(1), revision: z.number().int().nonnegative(), entries: z.record(z.string(), entrySchema), attempts: z.array(attemptSchema).max(100), arena: arenaSchema.optional() });
 export type WorkshopState = z.infer<typeof workshopStateSchema>;
 export type WorkshopEntry = z.infer<typeof entrySchema>;
 export const emptyWorkshops = (): WorkshopState => ({ version: 1, revision: 0, entries: {}, attempts: [] });
@@ -20,8 +22,13 @@ export function parseWorkshops(value: unknown): WorkshopState | null {
   if (state.attempts.some((a, i) => (a.submitted && a.answers.includes(null)) || (!a.submitted && i !== state.attempts.length - 1))) return null;
   return state;
 }
-export type WorkshopAction = { type: 'field'; id: string; key: string; value: string } | { type: 'select'; id: string; selected: number } | { type: 'check'; id: string } | { type: 'start' } | { type: 'answer'; index: number; selected: number } | { type: 'submit' };
+export type WorkshopAction = { type: 'arena'; action: ArenaAction } | { type: 'field'; id: string; key: string; value: string } | { type: 'select'; id: string; selected: number } | { type: 'check'; id: string } | { type: 'start' } | { type: 'answer'; index: number; selected: number } | { type: 'submit' };
 export function changeWorkshop(state: WorkshopState, action: WorkshopAction): WorkshopState {
+  if (action.type === 'arena') {
+    const before = state.arena ?? [];
+    const arena = arenaTransition(before, action.action);
+    return arena === before ? state : { ...state, revision: state.revision + 1, arena };
+  }
   if (action.type === 'field' && !/^[a-z0-9-]{1,50}$/.test(action.key)) return state;
   const next = structuredClone(state);
   if ('id' in action) {
