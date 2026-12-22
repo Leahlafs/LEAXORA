@@ -4,13 +4,13 @@
 La vista previa existente es HTML/CSS/JavaScript estático. Para evolucionar a un producto sostenible se propone una arquitectura modular, con un núcleo de aprendizaje independiente de la UI y de servicios externos. **No migrar todo de una vez**: mantener la funcionalidad mientras se construyen módulos verticales con pruebas.
 
 ## Stack sugerido
-La base local adopta React + TypeScript + Vite; ver [ADR-001](adr/001-base-local.md). El MVP incorpora contenido validado, dominio y simulaciones en paquetes separados según [ADR-004](adr/004-contenido-y-evaluacion-local.md). API, base de datos central, runner general e integraciones siguen siendo propuestas para fases posteriores.
+La base local adopta React + TypeScript + Vite; ver [ADR-001](adr/001-base-local.md). El MVP incorpora contenido validado, dominio y simulaciones en paquetes separados según [ADR-004](adr/004-contenido-y-evaluacion-local.md). El primer flujo de API Node.js y PostgreSQL para identidad y copias está implementado según [ADR-002](adr/002-identidad-y-sincronizacion.md). El resto del modelo central, runner general e integraciones siguen siendo propuestas.
 
 | Capa | Propuesta | Motivo |
 |---|---|---|
 | UI web | React + TypeScript + Vite; CSS con tokens | Componentes y estado tipado, build local sencillo. |
 | Dominio | Paquete TypeScript puro | Progresión, evaluación, simulaciones y recomendaciones testeables sin navegador. |
-| API | Node.js + TypeScript, framework HTTP modular (por ejemplo Fastify) | Validación, contratos y servicios de dominio. |
+| API | Node.js + TypeScript con servidor HTTP nativo para cuentas y copias | Validación, contratos y servicios de dominio. |
 | Base de datos | PostgreSQL con migraciones versionadas | Integridad, transacciones, relaciones, historial. |
 | Ejecución | Servicio/runner separado con workers aislados para Python y JS | Evaluación de código con límites y sin acceso a datos de la aplicación. |
 | Autoría | Contenido JSON/MD estructurado y validado inicialmente; editor posterior | Versionado de lecciones y revisión reproducible. |

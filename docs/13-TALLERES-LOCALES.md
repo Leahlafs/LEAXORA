@@ -61,4 +61,4 @@ Los resúmenes del producto son originales y breves. Se muestra la fecha de cons
 
 ## Pendiente fuera del corte
 
-Identidad y autorización, API y base de datos, ejecución aislada general Python/JS, colaboración entre usuarios, IA remota, fuentes actualizadas de noticias/vacantes, proyectos desplegados, revisión pedagógica independiente y catálogo curricular completo. Los talleres preparan estos flujos; no sustituyen su infraestructura ni sus criterios de aceptación.
+El corte 0.4 añade identidad y copias con API y base de datos, descritas en [cuentas y copias](14-CUENTAS-Y-COPIAS.md). Siguen pendientes la evaluación en servidor, gestión completa de privacidad, ejecución aislada general Python/JS, colaboración entre usuarios, IA remota, fuentes actualizadas de noticias/vacantes, proyectos desplegados, revisión pedagógica independiente y catálogo curricular completo. Los talleres preparan estos flujos; no sustituyen su infraestructura ni sus criterios de aceptación.

@@ -19,3 +19,13 @@ test('desarrollo real: CSS, módulos, curso y tema sin overlay de Vite', async (
   await expect(page.getByText('La predicción coincide.', { exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('cuentas y configuración local protegida en desarrollo', async ({ page, request }) => {
+  await page.goto('/#/cuenta');
+  await expect(page.getByRole('heading', { name: 'Conserva una copia entre dispositivos' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Iniciar sesión|Cuentas sin configurar/ })).toBeVisible();
+  await expect(page.locator('vite-error-overlay')).toHaveCount(0);
+  const configPath = `${process.cwd().replaceAll('\\', '/')}/.local/account-server.json`;
+  const response = await request.get(`/@fs/${configPath}`);
+  expect([403, 404]).toContain(response.status());
+});

@@ -1,11 +1,11 @@
 # LEAXORA
 
 **Software Engineering Academy** · Plataforma de aprendizaje práctico de ingeniería de software  
-**Autora / cuenta de GitHub:** `leahlafs` · **Idioma inicial:** español · **Estado:** MVP educativo local
+**Autora / cuenta de GitHub:** `leahlafs` · **Idioma inicial:** español · **Estado:** MVP local con cuentas y copias opcionales
 
 LEAXORA enseña a comprender, razonar, escribir, probar y mejorar software. Combina teoría extensa, ejemplos manipulables, práctica, evaluación basada en evidencias, visualización de procesos y una ruta de aprendizaje adaptativa. Su interés no es que el estudiante memorice sintaxis, sino que transfiera conocimientos a problemas reales y pueda demostrar su autonomía.
 
-La vista previa de referencia es [LEAXORA](https://leaxora-academy-preview.hyplast-9127.chatgpt.site). Esta aplicación es un inicio nuevo: **no contiene el código ni las credenciales de la vista previa**. Incluye un curso local de nueve lecciones, práctica, evaluaciones, progreso y respaldo. No requiere cuentas ni servicios externos. Consulta el [alcance y las limitaciones del MVP](docs/12-MVP-LOCAL.md).
+La vista previa de referencia es [LEAXORA](https://leaxora-academy-preview.hyplast-9127.chatgpt.site). Esta aplicación es un inicio nuevo: **no contiene el código ni las credenciales de la vista previa**. Incluye un curso local de nueve lecciones, práctica, evaluaciones, progreso y respaldo. El curso local no requiere cuentas ni servicios externos. Mi cuenta añade copias manuales mediante una API y Supabase; consulta [configuración y límites](docs/14-CUENTAS-Y-COPIAS.md). Consulta el [alcance y las limitaciones del MVP](docs/12-MVP-LOCAL.md).
 
 ## Empezar en tu computadora
 
@@ -16,7 +16,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Abre http://127.0.0.1:5180. LEAXORA usa el puerto fijo 5180 para evitar confusión con otros proyectos. Si está ocupado, el servidor avisa y no cambia de puerto automáticamente. Detén el servidor con Ctrl+C. En macOS/Linux usa `npm` en lugar de `npm.cmd`. La instalación necesita acceso al registro npm; la aplicación funciona localmente sin cuentas, claves ni servicios externos. La caché de npm queda en `.npm-cache/`, excluida de Git.
+El comando inicia también la API en 127.0.0.1:5182. Abre http://127.0.0.1:5180. LEAXORA usa el puerto fijo 5180 para evitar confusión con otros proyectos. Si está ocupado, el servidor avisa y no cambia de puerto automáticamente. Detén el servidor con Ctrl+C. En macOS/Linux usa `npm` en lugar de `npm.cmd`. La instalación necesita acceso al registro npm; la aplicación funciona localmente sin cuentas, claves ni servicios externos. La caché de npm queda en `.npm-cache/`, excluida de Git.
 
 ```powershell
 npm.cmd run check
@@ -65,6 +65,6 @@ Pruebas de navegador: `npm.cmd run test:e2e`. Requieren Google Chrome instalado;
 - Curso guiado de Syntax con Python y JavaScript; ocho lecciones y una lección adicional de ciclos.
 - Motor de progreso, comprobaciones, práctica y evaluaciones sin falsos indicadores.
 - Diseño adaptable, configurable y accesible; compañero PIXEL.
-- Persistencia local durante el primer corte; identidad y base de datos en una fase posterior.
+- Persistencia local y copias opcionales por cuenta, con vista previa y confirmación. Registro público pendiente de configurar SMTP.
 
-**Base elegida:** React + TypeScript + Vite, documentada en [ADR-001](docs/adr/001-base-local.md). `packages/content` valida contenido con Zod; `packages/domain` contiene reglas puras y `packages/simulations` calcula modelos acotados. La interfaz y el almacenamiento viven en `apps/web`. API y PostgreSQL siguen siendo propuestas para fases posteriores. Consulta [CHANGELOG.md](CHANGELOG.md) para cambios y resultados de pruebas.
+**Base elegida:** React + TypeScript + Vite, documentada en [ADR-001](docs/adr/001-base-local.md). `packages/content` valida contenido con Zod; `packages/domain` contiene reglas puras y `packages/simulations` calcula modelos acotados. La interfaz y el almacenamiento viven en `apps/web`. La API Node.js y PostgreSQL gestionan las copias personales según [ADR-002](docs/adr/002-identidad-y-sincronizacion.md); la evaluación en servidor sigue pendiente. Consulta [CHANGELOG.md](CHANGELOG.md) para cambios y resultados de pruebas.

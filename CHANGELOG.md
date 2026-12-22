@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## 0.4.0 · 2026-12-22
+
+- Mi cuenta: inicio y cierre de sesión reales mediante Supabase en un proyecto LEAXORA independiente; API Node.js con validación, cookie HttpOnly, control de origen, límites y errores sin datos privados.
+- Copias personales del curso y talleres con RLS por propietario, revisión e idempotencia. Vista previa y confirmación para transferencias, respaldos descargables, conservación de originales y rechazo de cambios concurrentes. Las evidencias importadas siguen etiquetadas como locales no verificadas.
+- El modo local y las preferencias se conservan. El navegador sigue siendo un espacio compartido, advertido en pantalla. Registro público pendiente de SMTP; recuperación de contraseña, eliminación desde la aplicación, calificación en servidor y despliegue público siguen pendientes.
+- ADR-002, guía de cuentas, README, arquitectura, datos y roadmap actualizados. Configuración del servidor excluida de Git y bloqueada por Vite; dependencias fijadas y scripts de arranque conjunto.
+- Verificación: `npm.cmd run check` aprobado (lint, typecheck, 94 pruebas en 18 archivos y build); `npx.cmd playwright test`: 26 aprobadas; `npm.cmd run test:dev`: 2 aprobadas. Revisión móvil a 360 px sin desbordamiento horizontal.
+- Pruebas SQL reales de aislamiento e idempotencia aprobadas; asesor de seguridad sin hallazgos. Prueba de Auth y copia remota con cuenta temporal aprobada, sesiones y cuenta eliminadas al terminar. Se corrigió la validación de fechas con desplazamiento horario detectada en esa prueba. Entrega real de correo no verificada.
+
 ## 0.3.1 · 2026-12-19
 
 - Arena: inicio de intentos sin límite o con cinco/diez minutos, expresión persistida, reanudación, entrega, cierre confirmado e historial de hasta 100 intentos. Resultados derivados de ocho casos v1, sin XP ni ranking.

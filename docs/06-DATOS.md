@@ -3,7 +3,7 @@
 ## Principios
 Separar catálogo versionado, estado del alumno, evidencias verificables y preferencias. El progreso no se guarda como porcentaje independiente manipulable: se deriva de aprobaciones y evidencias. Las estimaciones se etiquetan con método, versión, cobertura y fecha.
 
-El MVP local implementado utiliza instantáneas versionadas según [ADR-007](adr/007-progreso-local-y-respaldo.md). La tabla siguiente sigue siendo una propuesta para persistencia central; no implica que exista una base de datos.
+El MVP local implementado utiliza instantáneas versionadas según [ADR-007](adr/007-progreso-local-y-respaldo.md). Existe una tabla central account_snapshots con RLS por propietario, revisión e idempotencia; ver [ADR-002](adr/002-identidad-y-sincronizacion.md). La tabla siguiente continúa siendo una propuesta de modelo educativo relacional, aún no implementada.
 
 ## Entidades (modelo lógico propuesto)
 | Entidad | Campos principales | Restricciones |

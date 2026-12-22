@@ -31,6 +31,9 @@ Implementar una lección completa de principio a fin antes de escalar.
 **Salida:** un estudiante puede completar las nueve lecciones, fallar y reintentar, repasar, cerrar y volver sin perder avance. Indicadores correctos. Todos los escenarios P0 pertinentes probados.
 
 ## Fase 2 — Datos e identidad
+
+**Corte 0.4 implementado:** identidad por correo, API de copias, RLS por propietario, transferencias confirmadas y conflictos por revisión. Ver [ADR-002](adr/002-identidad-y-sincronizacion.md) y [guía de cuentas](14-CUENTAS-Y-COPIAS.md). F2-01/02/04/05 tienen cobertura parcial; las casillas permanecen abiertas por roles, modelo educativo central, privacidad operativa y evaluación en servidor pendientes. El registro público requiere SMTP y no se ha realizado un despliegue público.
+
 - [ ] F2-01 ADR-002: autenticación, roles y autorización.
 - [ ] F2-02 API versionada y esquema relacional con migraciones.
 - [ ] F2-03 Progreso y evaluación server-side, idempotencia y sincronización.
